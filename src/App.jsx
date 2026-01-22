@@ -4,7 +4,7 @@ import "./index.css";
 function Calculator() {
   const [input, setInput] = useState("0");
 
-  const operators =
+  const inputIncludesOperators =
     input.includes("+") ||
     input.includes("-") ||
     input.includes("*") ||
@@ -18,23 +18,21 @@ function Calculator() {
     [...input].reverse()[0] === ".";
 
   function getSquareRoot() {
-    input.length > 17 || lastElementInput || operators
-      ? input.slice(0, -1)
-      : setInput(String(Math.sqrt(input)));
+    setInput(
+      input.length > 17 || lastElementInput || inputIncludesOperators
+        ? input
+        : String(Math.sqrt(input))
+    );
   }
 
   function getDoubleCount() {
-    input.length > 17 || lastElementInput || operators
-      ? input.slice(0, -1)
-      : setInput(String(input * 2));
+    setInput(
+      input.length > 17 || lastElementInput ? input : String(eval(input) * 2)
+    );
   }
 
   function clearEntry() {
-    if (input.length === 1 || input === "0") {
-      setInput("0");
-    } else {
-      setInput(input.slice(0, -1));
-    }
+    setInput(input.length === 1 || input === "0" ? "0" : input.slice(0, -1));
   }
 
   function handleCalc(value) {
@@ -56,7 +54,7 @@ function Calculator() {
     } else if (value === ".") {
       setInput(input === "0" ? "0" + "." : input + ".");
     } else if (value === "=") {
-      lastElementInput ? "" : setInput(String(eval(input)));
+      setInput(lastElementInput || input.length > 18 ? input : String(eval(input)));
     } else if (input.length > 17) {
       setInput(input.slice(0, -1) + value);
     } else {
